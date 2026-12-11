@@ -1,7 +1,7 @@
 name: Google Maps List Test
 
-on:
-  workflow_dispatch:
+'on':
+  workflow_dispatch: {}
 
 permissions:
   contents: read
@@ -19,17 +19,15 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install Playwright in isolated temporary folder
+      - name: Install Playwright
         run: |
-          mkdir -p "$RUNNER_TEMP/maps-test/node_modules"
+          mkdir -p "$RUNNER_TEMP/maps-test"
           cd "$RUNNER_TEMP/maps-test"
           npm init -y
           npm install --no-save playwright
           npx playwright install --with-deps chromium
 
       - name: Run read-only Google Maps test
-        env:
-          NODE_PATH: ${{ runner.temp }}/maps-test/node_modules
         run: |
           cp google-maps-playwright-test.mjs "$RUNNER_TEMP/maps-test/google-maps-playwright-test.mjs"
           cd "$RUNNER_TEMP/maps-test"
