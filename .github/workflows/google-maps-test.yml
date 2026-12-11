@@ -1,1 +1,47 @@
+name: Google Maps List Test
 
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright in isolated temporary folder
+        run: |
+          mkdir -p "$RUNNER_TEMP/maps-test/node_modules"
+          cd "$RUNNER_TEMP/maps-test"
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run read-only Google Maps test
+        env:
+          NODE_PATH: ${{ runner.temp }}/maps-test/node_modules
+        run: |
+          cp google-maps-playwright-test.mjs "$RUNNER_TEMP/maps-test/google-maps-playwright-test.mjs"
+          cd "$RUNNER_TEMP/maps-test"
+          xvfb-run -a node google-maps-playwright-test.mjs
+
+      - name: Upload test outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: google-maps-list-test-results
+          path: |
+            ${{ runner.temp }}/maps-test/google-maps-list-results.json
+            ${{ runner.temp }}/maps-test/google-maps-list-test.png
+          if-no-files-found: warn
+          retention-days: 7
