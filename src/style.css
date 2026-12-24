@@ -1335,3 +1335,50 @@ form input[type="date"],form input[type="datetime-local"]{display:block;width:10
 
 /* FINAL 2026-11-17: watch record icon-only controls; preserve existing 5-star picker */
 .drama-watch-head{display:flex!important;align-items:center!important;justify-content:flex-end!important;margin:-40px 0 10px!important}.drama-watch-head .drama-add-watch{width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#aaa!important;display:grid!important;place-items:center!important;box-shadow:none!important}.drama-watch-head .drama-add-watch:hover{background:transparent!important;color:#fff!important}.drama-watch-entry{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:12px!important;align-items:start!important;padding:14px 0!important;border-bottom:1px solid #292929!important}.drama-watch-entry:last-of-type{border-bottom:0!important}.drama-watch-rating{display:flex!important;align-items:center!important;gap:3px!important;margin-top:7px!important;color:#555!important}.drama-watch-rating svg{width:17px!important;height:17px!important;fill:transparent!important}.drama-watch-rating svg.filled{color:#f5c451!important;fill:#f5c451!important}.drama-watch-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:4px!important}.drama-watch-actions button{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#aaa!important;display:grid!important;place-items:center!important;box-shadow:none!important}.drama-watch-actions button:hover{background:transparent!important;color:#fff!important}.drama-watch-actions button.danger{background:transparent!important;color:#ff7777!important}.drama-watch-actions svg{width:18px!important;height:18px!important}@media(max-width:600px){.drama-watch-head{margin:-38px 0 8px!important}.drama-watch-entry{gap:8px!important}}
+
+/* Account detail: adjustment rows share the same content edges as transaction rows. */
+.panel .row.adjustment-row {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 72px !important;
+  margin: 0 !important;
+  padding: 16px 16px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #292929 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+}
+.panel .row.adjustment-row > span:first-child {
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  text-align: left !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+}
+.panel .row.adjustment-row > span:first-child > small {
+  display: block !important;
+  margin: 5px 0 0 !important;
+  padding: 0 !important;
+  color: #8f8f8f !important;
+  font-size: inherit !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+}
+.panel .row.adjustment-row > b.adjustment {
+  flex: 0 0 auto !important;
+  margin: 0 0 0 auto !important;
+  padding: 0 !important;
+  text-align: right !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 600px) {
+  .panel .row.adjustment-row { padding: 14px 10px !important; gap: 10px !important; }
+}
